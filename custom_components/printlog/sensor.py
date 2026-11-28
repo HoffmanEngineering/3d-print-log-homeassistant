@@ -91,6 +91,7 @@ def _current_print_attrs(printer: Printer) -> dict[str, Any]:
         "source": current.source,
         "url": current.url,
         "connection_stale": connection is not None and connection.status == "stale",
+        "is_paused": current.is_paused,
     }
 
 

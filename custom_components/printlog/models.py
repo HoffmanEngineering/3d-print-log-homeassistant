@@ -72,6 +72,9 @@ class CurrentPrint:
     source: str | None
     url: str | None
     filament: tuple[PrintFilament, ...]
+    is_paused: bool = False
+    """Paused on the printer (3d-print-log-api#343); it stays the current print. False from
+    APIs older than that."""
 
     @classmethod
     def from_json(cls, d: dict) -> CurrentPrint:
@@ -84,6 +87,7 @@ class CurrentPrint:
             source=d.get("source"),
             url=d.get("url"),
             filament=tuple(PrintFilament.from_json(f) for f in d.get("filament") or ()),
+            is_paused=d.get("isPaused") is True,
         )
 
 

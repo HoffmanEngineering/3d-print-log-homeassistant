@@ -57,7 +57,7 @@ Each printer is a device. The account is a separate service device. Entity ids f
 | Printing | binary sensor (running) | On when a print is in progress | none |
 | Maintenance due | binary sensor (problem) | On when an open maintenance item is due | `open_count`, `next_date` |
 | Slot N not enough filament | binary sensor (problem) | On when the running print's estimate for slot N is more than the loaded spool has left. Unknown without a print, an estimate or a tracked spool. | `estimated_grams`, `remaining_grams` |
-| Current print | sensor | The print's title ("Untitled" if it has none), or nothing | `print_id`, `source`, `url`, `connection_stale` |
+| Current print | sensor | The print's title ("Untitled" if it has none), or nothing | `print_id`, `source`, `url`, `connection_stale`, `is_paused` (true while the printer has it paused; it stays the current print) |
 | Print started | sensor (timestamp) | Start time of the current print | none |
 | Print estimated end | sensor (timestamp) | Estimated end of the current print | none |
 | Last print result | sensor (enum) | `success`, `failed`, `canceled` or `partial_success` | `print_id`, `title`, `finished_at`, `source`, `url` |
