@@ -75,6 +75,7 @@
               }),
             ]),
             'id': 9001,
+            'is_paused': False,
             'source': 'moonraker',
             'started_at': '2026-10-17 14:00:00+00:00',
             'title': '**REDACTED**',

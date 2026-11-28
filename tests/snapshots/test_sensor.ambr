@@ -660,6 +660,7 @@
     'attributes': ReadOnlyDict({
       'connection_stale': False,
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Snapmaker U1 Current print',
+      'is_paused': False,
       'print_id': 9001,
       'source': 'moonraker',
       'url': 'https://3dprintlog.com/prints/9001',
