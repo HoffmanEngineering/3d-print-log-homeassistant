@@ -304,3 +304,10 @@ def test_empty_object_is_not_none():
     data["printers"][0]["openMaintenance"] = {"count": 0}
     om = Snapshot.from_json(data).printers[0].open_maintenance
     assert om is not None and om.count == 0 and om.next_date is None
+
+
+def test_current_print_is_paused():
+    data = load("snapshot_full.json")
+    assert Snapshot.from_json(data).printers[0].current_print.is_paused is False
+    data["printers"][0]["currentPrint"]["isPaused"] = True
+    assert Snapshot.from_json(data).printers[0].current_print.is_paused is True

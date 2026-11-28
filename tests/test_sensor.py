@@ -68,6 +68,7 @@ async def test_printer_101_states(hass: HomeAssistant, api: FakeApi) -> None:  #
     assert current.attributes["source"] == "moonraker"
     assert current.attributes["url"] == "https://3dprintlog.com/prints/9001"
     assert current.attributes["connection_stale"] is False
+    assert current.attributes["is_paused"] is False
     assert state("printer:101:print_started").state == "2026-10-17T14:00:00+00:00"
     assert state("printer:101:print_estimated_end").state == "2026-10-17T16:00:00+00:00"
     assert state("printer:101:last_print_result").state == "unknown"
@@ -498,3 +499,14 @@ async def test_device_updated_when_printer_renamed(
     assert device.model == "U1 Pro"
     other = registry.async_get_device_by_identifier((DOMAIN, f"{UID}:printer:102"), entry.entry_id)
     assert other.name == "Ender"
+
+
+async def test_current_print_is_paused_attribute(
+    hass: HomeAssistant,
+    api: FakeApi,  # noqa: F811
+) -> None:
+    printer_of(api.snapshot, 101)["currentPrint"]["isPaused"] = True
+    await setup_entry(hass)
+    state = hass.states.get(entity_id(hass, "sensor", "printer:101:current_print"))
+    assert state.state == "Benchy"
+    assert state.attributes["is_paused"] is True
