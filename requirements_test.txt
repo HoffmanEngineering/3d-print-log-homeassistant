@@ -1,2 +1,5 @@
 pytest-homeassistant-custom-component==0.13.373
 ruff
+# The version Home Assistant 2026.10 pins for its bluetooth integration. The test package patches
+# habluetooth.util.recover_adapter, which newer major versions no longer have.
+habluetooth==7.1.2
